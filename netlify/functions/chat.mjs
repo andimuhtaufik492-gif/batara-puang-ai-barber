@@ -36,8 +36,8 @@ export default async (req) => {
       status: 405, headers: { "Content-Type": "application/json" }
     });
   }
-  const apiKey = Netlify.env.get("OPENAI_API_KEY");
-  const model = Netlify.env.get("OPENAI_MODEL") || "gpt-5.5";
+  const apiKey = process.env.OPENAI_API_KEY;
+const model = process.env.OPENAI_MODEL || "gpt-5.5";
   if (!apiKey) {
     return new Response(JSON.stringify({ error: "OPENAI_API_KEY belum dipasang di Netlify." }), {
       status: 503, headers: { "Content-Type": "application/json" }
