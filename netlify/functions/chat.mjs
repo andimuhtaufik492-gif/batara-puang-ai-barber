@@ -66,10 +66,14 @@ const model = process.env.OPENAI_MODEL || "gpt-5.5";
     });
     const result = await response.json();
     if (!response.ok) {
-      return new Response(JSON.stringify({ error: result.error?.message || "Gagal menghubungi layanan AI." }), {
-        status: 502, headers: { "Content-Type": "application/json" }
-      });
-    }
+  console.error("OPENAI API ERROR:", response.status, result.error || result);
+  return new Response(JSON.stringify({
+    error: result.error?.message || "Gagal menghubungi layanan AI."
+  }), {
+    status: 502,
+    headers: { "Content-Type": "application/json" }
+  });
+}
     const text = (result.output || [])
       .filter(item => item.type === "message")
       .flatMap(item => item.content || [])
