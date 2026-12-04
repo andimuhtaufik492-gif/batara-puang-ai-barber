@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>BATARA PUANG AI BARBER</title>
+<style>
+:root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d6ad58;--muted:#a6a8ad;--line:#303238;--green:#4caf78;--red:#d76565}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292319 0,#0d0e10 42%);color:#f5f1e8;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px max(14px,calc((100% - 900px)/2));border-bottom:1px solid #39332a;background:#111214ef;position:sticky;top:0;z-index:3;backdrop-filter:blur(10px)}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px}.brand b{display:block;letter-spacing:1px}.brand small{color:var(--muted);font-size:10px}
+nav{display:flex;gap:7px}button{border:1px solid var(--line);background:var(--panel2);color:#f5f1e8;border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer}button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:900px;margin:22px auto;padding:0 14px}.hero{padding:20px;border:1px solid #55462b;background:linear-gradient(130deg,#282116,#17191d 65%);border-radius:18px;margin-bottom:15px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(23px,5vw,34px);margin:7px 0}.hero p{color:#c7c1b5;margin:0;line-height:1.5}
+.card{background:#17191def;border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.card h2{font-size:18px;margin:0 0 12px}.chatlog{height:min(48vh,430px);min-height:260px;overflow:auto;padding:12px;background:#101114;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:10px}.msg{max-width:90%;padding:11px 13px;border-radius:14px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#292a2d;align-self:flex-start}.user{background:#584522;align-self:flex-end}.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;min-width:0}.field{width:100%;padding:12px;border-radius:10px;background:#101114;border:1px solid #3a3c42;color:white;outline:none;margin-top:5px}.field:focus{border-color:var(--gold)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{font-size:12px;color:#d0cabb;display:block}.full{grid-column:1/-1}.muted{color:var(--muted);font-size:13px;line-height:1.5}.price{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.price:last-child{border:0}.hidden{display:none!important}.owner{max-width:900px;margin:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#101114;padding:13px;border-radius:13px;border:1px solid var(--line)}.stat strong{font-size:24px;display:block;color:var(--gold)}.request{border:1px solid var(--line);background:#111317;border-radius:13px;padding:14px;margin:10px 0}.requesttop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:8px;margin-top:12px}.accepted{color:var(--green)}.rejected{color:var(--red)}.notice{background:#302719;border:1px solid #66512b;color:#ead9b6;padding:11px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:12px}.menurow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.menurow button{flex:1;min-width:120px}.backrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}.backrow h2{margin:0}.tag{font-size:11px;padding:5px 8px;border-radius:99px;background:#34302a;color:var(--gold)}
+footer{text-align:center;color:#777;font-size:11px;padding:24px}
+@media(max-width:600px){header{padding:10px}.brand small{display:none}.hero{padding:17px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.chatlog{height:48vh}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">BP</div><div><b>BATARA PUANG</b><small>BOT BARBERSHOP</small></div></div>
+ <nav><button id="customerTab" class="primary" onclick="showPage('customer')">Bot</button><button id="ownerTab" onclick="showPage('owner')">Barber</button></nav>
+</header>
+<main>
+ <section class="hero"><div class="eyebrow">BARBERSHOP • PATTALLASSANG</div><h1>Iyye, ada yang bisa kubantu?</h1><p>Chat maki dulu. Kalau mau cukur, nanti kubantu isi permintaanta.</p></section>
+
+ <section id="customerPage">
+  <div id="botView" class="card">
+   <div class="requesttop"><h2>Chat Bot Batara Puang</h2><span class="tag">Layanan pelanggan</span></div>
+   <div class="notice">AI sungguhan perlu diaktifkan melalui pengaturan environment Netlify. Kunci API disimpan di server, bukan di file HTML.</div>
+   <div class="chatlog" id="chatlog"></div>
+   <div class="chatrow"><input class="field" id="chatInput" placeholder="Tulis maki pesanta..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">Kirim</button></div>
+   <div class="menurow">
+    <button onclick="quickChat('Berapa harga cukur?')">Tanya harga</button>
+    <button onclick="quickChat('Di mana lokasita?')">Tanya lokasi</button>
+    <button onclick="openForm()">Mau ajukan cukur</button>
+   </div>
+   <p class="muted">Bisa langsung ketik pertanyaanmu, atau pilih menu di atas.</p>
+  </div>
+
+  <div id="formView" class="card hidden">
+   <div class="backrow"><button onclick="showCustomerView('bot')">← Kembali ke bot</button><h2>Formulir Permintaan Cukur</h2></div>
+   <p class="muted">Isi pelan-pelan ji. Kalau mau tanya bot lagi, tekan “Kembali ke bot”. Isianmu tetap tersimpan.</p>
+   <form id="requestForm" class="formgrid">
+    <label>Nama lengkap<input class="field" name="name" required placeholder="Siapa namata?"></label>
+    <label>Nomor HP / WhatsApp<input class="field" name="phone" required type="tel" placeholder="Nomor yang bisa dihubungi"></label>
+    <label class="full">Jumlah orang<input class="field" name="count" required type="number" min="1" max="30" value="1"></label>
+    <label>Jumlah cukur dewasa<input class="field" name="adult" type="number" min="0" value="0"></label>
+    <label>Jumlah cukur anak SD<input class="field" name="child" type="number" min="0" value="0"></label>
+    <label class="full">Perkiraan jam datang<input class="field" name="arrival" required placeholder="Contoh: jam 19.30"></label>
+    <label class="full">Catatan tambahan (kalau ada)<input class="field" name="note" placeholder="Contoh: mau model rambut tertentu"></label>
+    <div class="full"><button class="primary" type="submit">Kirim permintaan ke barber</button></div>
+   </form>
+   <div id="requestFeedback" class="muted" style="margin-top:10px"></div>
+  </div>
+ </section>
+
+ <section id="ownerPage" class="hidden owner">
+  <div class="card">
+   <div class="requesttop"><div><h2>Dashboard Barber</h2><p class="muted">Lihat dan jawab permintaan pelanggan.</p></div><button onclick="enableNotifications()">Aktifkan notifikasi</button></div>
+   <div class="notice">PROTOTIPE: permintaan tersimpan di browser/perangkat ini. Supaya permintaan pelanggan dari HP lain masuk ke sini dan notifikasi tetap muncul saat aplikasi tertutup, tahap berikutnya perlu sambungan database online dan push notification.</div>
+   <div class="stats"><div class="stat"><span class="muted">Menunggu</span><strong id="pendingCount">0</strong></div><div class="stat"><span class="muted">Diterima</span><strong id="acceptedCount">0</strong></div><div class="stat"><span class="muted">Ditolak</span><strong id="rejectedCount">0</strong></div></div>
+   <div class="requesttop"><h2>Permintaan pelanggan</h2><button onclick="renderRequests()">Segarkan</button></div><div id="requestList"></div>
+   <div style="border-top:1px solid #303238;margin-top:18px;padding-top:16px">
+    <h2>Catatan pelanggan yang berkata kasar</h2>
+    <p class="muted">Catatan ini untuk membantu barber meninjau interaksi. Bukan daftar hitam otomatis.</p>
+    <div id="respectList"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>BATARA PUANG AI BARBER · Aplikasi terpisah dari aplikasi utama.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const SESSION_KEY='bp_ai_customer_session_v2';
+let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
+if(!session){session={messages:[{who:'bot',text:'Iyye, selamat datang di Batara Puang Barbershop! 😊\\n\\nMau tanya apa ki? Bisa tanya harga, lokasi, jam buka, atau ajukan permintaan cukur.'}],draft:{}};saveSession()}
+let requests=JSON.parse(localStorage.getItem('bp_ai_requests_v2')||'[]');
+let respectLogs=JSON.parse(localStorage.getItem('bp_ai_respect_logs_v1')||'[]');
+function saveSession(){sessionStorage.setItem(SESSION_KEY,JSON.stringify(session))}
+function renderChat(){const log=$('chatlog');log.innerHTML='';session.messages.forEach(m=>{let d=document.createElement('div');d.className='msg '+m.who;d.textContent=m.text;log.append(d)});log.scrollTop=log.scrollHeight}
+function addMsg(text,who){session.messages.push({text,who});saveSession();renderChat()}
+function showPage(p){$('customerPage').classList.toggle('hidden',p!=='customer');$('ownerPage').classList.toggle('hidden',p!=='owner');$('customerTab').classList.toggle('primary',p==='customer');$('ownerTab').classList.toggle('primary',p==='owner');if(p==='owner')renderRequests()}
+function showCustomerView(which){$('botView').classList.toggle('hidden',which!=='bot');$('formView').classList.toggle('hidden',which!=='form');if(which==='form')restoreDraft();else saveDraft()}
+function openForm(){saveDraft();showCustomerView('form')}
+function quickChat(t){$('chatInput').value=t;sendChat()}
+function containsRudeWords(text){return /\\b(sundala|bangsat|goblok|tolol|anjing|babi|monyet|kampret|brengsek|keparat|tai|asu)\\b/i.test(text)}
+function recordRudeMessage(text){
+ const d=session.draft||{};
+ const entry={id:Date.now(),name:d.name||'Belum isi nama',phone:d.phone||'Belum isi nomor',message:text.slice(0,240),created:new Date().toLocaleString('id-ID')};
+ respectLogs.unshift(entry);respectLogs=respectLogs.slice(0,100);
+ localStorage.setItem('bp_ai_respect_logs_v1',JSON.stringify(respectLogs));
+}
+async function sendChat(){
+ const v=$('chatInput').value.trim(); if(!v || window.bpSending) return;
+ $('chatInput').value=''; addMsg(v,'user'); window.bpSending=true;
+ const sendBtn=document.querySelector('.chatrow button'); if(sendBtn){sendBtn.disabled=true;sendBtn.textContent='Tunggu...';}
+ try{
+  const history=session.messages.slice(-18).map(m=>({role:m.who==='user'?'user':'assistant',content:m.text}));
+  const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,draft:session.draft||{}})});
+  const data=await res.json();
+  if(!res.ok) throw new Error(data.error||'Layanan AI belum siap.');
+  const answer=String(data.reply||'Iyye, bisa jelaskan sedikit lagi maksudta?').trim();
+  addMsg(answer,'bot');
+  if(data.action==='open_form'){saveDraft();showCustomerView('form');}
+  if(data.note_for_barber){sessionStorage.setItem('bp_ai_barber_note',data.note_for_barber);}
+ }catch(err){
+  addMsg('Aduh, layanan AI belum tersambung atau sedang bermasalah. Coba lagi sebentar nah.','bot');
+  console.error(err);
+ }finally{
+  window.bpSending=false;if(sendBtn){sendBtn.disabled=false;sendBtn.textContent='Kirim';}
+ }
+}
+function saveDraft(){const f=$('requestForm');if(!f)return;const d=new FormData(f);session.draft={};for(const [k,v] of d.entries())session.draft[k]=v;saveSession()}
+function restoreDraft(){const f=$('requestForm');Object.entries(session.draft||{}).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v})}
+$('requestForm').addEventListener('input',saveDraft);
+$('requestForm').addEventListener('change',saveDraft);
+$('requestForm').addEventListener('submit',e=>{e.preventDefault();saveDraft();const d=session.draft||{};if(Number(d.adult||0)+Number(d.child||0)>Number(d.count||0)){alert('Jumlah dewasa + anak SD tidak boleh lebih banyak dari jumlah orang. Periksa kembali nah.');return}
+const r={id:Date.now(),name:d.name,phone:d.phone,count:d.count,adult:d.adult||0,child:d.child||0,arrival:d.arrival,note:d.note||'',status:'Menunggu',created:new Date().toLocaleString('id-ID')};
+requests.unshift(r);localStorage.setItem('bp_ai_requests_v2',JSON.stringify(requests));$('requestFeedback').textContent='Iyye, permintaanta sudah tercatat dan menunggu jawaban barber. Terima kasih nah!';addMsg('Permintaanta sudah kukirim ke barber dan sementara menunggu konfirmasi. Kalau mau tanya lagi, kembali maki ke bot.','bot');session.draft={};saveSession();e.target.reset();e.target.elements.count.value=1; e.target.elements.adult.value=0;e.target.elements.child.value=0;});
+function renderRequests(){renderRespectLogs();requests=JSON.parse(localStorage.getItem('bp_ai_requests_v2')||'[]');let p=requests.filter(x=>x.status==='Menunggu').length,a=requests.filter(x=>x.status==='Diterima').length,r=requests.filter(x=>x.status==='Ditolak').length;$('pendingCount').textContent=p;$('acceptedCount').textContent=a;$('rejectedCount').textContent=r;$('requestList').innerHTML='';if(!requests.length){$('requestList').textContent='Belum ada permintaan pelanggan.';return}
+requests.forEach(x=>{let d=document.createElement('div');d.className='request';let top=document.createElement('div');top.className='requesttop';let b=document.createElement('b');b.textContent=x.name+' · '+x.count+' orang';let st=document.createElement('span');st.className=x.status==='Diterima'?'accepted':x.status==='Ditolak'?'rejected':'';st.textContent=x.status;top.append(b,st);let info=document.createElement('p');info.className='muted';info.textContent='HP: '+x.phone+' | Dewasa: '+x.adult+' | Anak SD: '+x.child+' | Datang: '+x.arrival+' | Catatan: '+(x.note||'-')+' | '+x.created;d.append(top,info);if(x.status==='Menunggu'){let act=document.createElement('div');act.className='actions';let yes=document.createElement('button');yes.className='primary';yes.textContent='Terima';yes.onclick=()=>decide(x.id,'Diterima');let no=document.createElement('button');no.textContent='Tolak';no.onclick=()=>decide(x.id,'Ditolak');act.append(yes,no);d.append(act)}$('requestList').append(d)})}
+function renderRespectLogs(){
+ respectLogs=JSON.parse(localStorage.getItem('bp_ai_respect_logs_v1')||'[]');
+ const box=$('respectList');if(!box)return;box.innerHTML='';
+ if(!respectLogs.length){box.textContent='Belum ada catatan.';return}
+ respectLogs.forEach(x=>{
+  const d=document.createElement('div');d.className='request';
+  const b=document.createElement('b');b.textContent=x.name+' · '+x.phone;
+  const m=document.createElement('p');m.className='muted';m.textContent='Pesan: '+x.message+' | '+x.created;
+  d.append(b,m);box.append(d);
+ });
+}
+function decide(id,status){requests=requests.map(x=>x.id===id?{...x,status}:x);localStorage.setItem('bp_ai_requests_v2',JSON.stringify(requests));renderRequests();if('Notification'in window&&Notification.permission==='granted')new Notification('Batara Puang: Permintaan '+status.toLowerCase());alert('Status permintaan sudah diubah menjadi '+status+'. Pengiriman jawaban otomatis ke pelanggan perlu sambungan online pada tahap berikutnya.')}
+async function enableNotifications(){if(!('Notification'in window)){alert('Browser ini belum mendukung notifikasi.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Izin notifikasi browser aktif pada perangkat ini.':'Izin notifikasi belum diberikan.')}
+renderChat();renderRequests();renderRespectLogs();
+</script>
+</body></html>
